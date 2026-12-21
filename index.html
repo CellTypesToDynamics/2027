@@ -56,13 +56,9 @@
 
     /* Hero */
     .hero {
-      max-width: 1100px;
+      max-width: var(--max-w);
       margin: 0 auto;
       padding: 2.75rem 1.5rem 1.5rem;
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 2rem;
-      align-items: center;
     }
     .hero h1 {
       font-size: 2.9rem;
@@ -82,7 +78,6 @@
       color: var(--text-light);
     }
     .hero .meta strong { color: var(--text); font-weight: 600; }
-    .hero svg { width: 100%; height: auto; display: block; }
 
     /* Sections */
     section {
@@ -228,7 +223,7 @@
     }
 
     @media (max-width: 760px) {
-      .hero { grid-template-columns: 1fr; padding-top: 1.75rem; }
+      .hero { padding-top: 1.75rem; }
       .hero h1 { font-size: 2.1rem; }
       .hero .tagline { font-size: 1.05rem; }
       .paradigms { grid-template-columns: 1fr; }
@@ -255,74 +250,6 @@
     <div class="tagline">Exploring connections between neural circuits and population dynamics across model organisms</div>
     <div class="meta"><strong>COSYNE 2027 Workshop</strong><br>Date and location to be announced</div>
   </div>
-
-  <!-- Illustration: a cell type-specific circuit (left) and population trajectories in state space (right) -->
-  <svg viewBox="0 0 1000 380" role="img" aria-labelledby="hero-title hero-desc">
-    <title id="hero-title">Circuits and population dynamics</title>
-    <desc id="hero-desc">Left: a small circuit of excitatory (triangles) and inhibitory (circles) neurons. Right: neural population trajectories in a low-dimensional state space. A dashed arrow with a question mark links the two.</desc>
-    <defs>
-      <marker id="exc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M0,0 L10,5 L0,10 z" fill="#7a3a1d"/>
-      </marker>
-      <marker id="inh" viewBox="0 0 4 12" refX="2" refY="6" markerWidth="4" markerHeight="10" orient="auto">
-        <rect x="0" y="0" width="4" height="12" fill="#b4532a"/>
-      </marker>
-      <marker id="traj" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-        <path d="M0,0 L10,5 L0,10 z" fill="#2f5fa8"/>
-      </marker>
-      <marker id="bridge-end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M0,0 L10,5 L0,10 z" fill="#888"/>
-      </marker>
-      <linearGradient id="tgrad" x1="0" y1="1" x2="1" y2="0">
-        <stop offset="0" stop-color="#9db6dd"/>
-        <stop offset="1" stop-color="#2f5fa8"/>
-      </linearGradient>
-    </defs>
-
-    <!-- Circuit -->
-    <g stroke-width="3" fill="none">
-      <!-- excitatory connections -->
-      <line x1="118" y1="112" x2="196" y2="166" stroke="#7a3a1d" marker-end="url(#exc)"/>
-      <line x1="118" y1="262" x2="196" y2="206" stroke="#7a3a1d" marker-end="url(#exc)"/>
-      <line x1="122" y1="98"  x2="300" y2="98"  stroke="#7a3a1d" marker-end="url(#exc)"/>
-      <line x1="122" y1="272" x2="304" y2="272" stroke="#7a3a1d" marker-end="url(#exc)"/>
-      <line x1="342" y1="132" x2="342" y2="240" stroke="#7a3a1d" marker-end="url(#exc)"/>
-      <!-- inhibitory connections -->
-      <line x1="244" y1="168" x2="306" y2="128" stroke="#b4532a" marker-end="url(#inh)"/>
-      <line x1="244" y1="198" x2="302" y2="240" stroke="#b4532a" marker-end="url(#inh)"/>
-    </g>
-    <!-- neurons -->
-    <g>
-      <path d="M 95 72 L 125 122 L 65 122 Z" fill="#7a3a1d"/>
-      <path d="M 95 236 L 125 286 L 65 286 Z" fill="#7a3a1d"/>
-      <path d="M 342 72 L 372 122 L 312 122 Z" fill="#7a3a1d"/>
-      <circle cx="222" cy="185" r="22" fill="#e9a07c"/>
-      <circle cx="338" cy="272" r="22" fill="#e9a07c"/>
-    </g>
-    <text x="210" y="345" text-anchor="middle" font-family="inherit" font-size="22" font-weight="600" fill="#b4532a">circuit of cell types</text>
-
-    <!-- Bridge -->
-    <path d="M 430 160 Q 500 110 570 160" stroke="#888" stroke-width="2.5" stroke-dasharray="7 6" fill="none" marker-start="url(#bridge-end)" marker-end="url(#bridge-end)"/>
-    <text x="500" y="200" text-anchor="middle" font-family="Georgia, serif" font-size="46" fill="#888">?</text>
-
-    <!-- Population state space -->
-    <g stroke="#bbb" stroke-width="2" fill="none">
-      <line x1="640" y1="300" x2="960" y2="300"/>
-      <line x1="640" y1="300" x2="640" y2="50"/>
-      <line x1="640" y1="300" x2="760" y2="225" stroke-dasharray="4 5"/>
-    </g>
-    <g fill="none" stroke="url(#tgrad)" stroke-width="3.5" stroke-linecap="round">
-      <path d="M 700 270 C 650 170 770 70 860 105 S 940 250 820 262" marker-end="url(#traj)"/>
-      <path d="M 718 262 C 682 185 780 105 850 132 S 905 240 812 250" marker-end="url(#traj)" opacity="0.8"/>
-      <path d="M 738 255 C 712 200 790 140 840 160 S 870 232 806 240" marker-end="url(#traj)" opacity="0.6"/>
-    </g>
-    <g fill="#9db6dd">
-      <circle cx="700" cy="270" r="6"/>
-      <circle cx="718" cy="262" r="6"/>
-      <circle cx="738" cy="255" r="6"/>
-    </g>
-    <text x="800" y="345" text-anchor="middle" font-family="inherit" font-size="22" font-weight="600" fill="#2f5fa8">population dynamics</text>
-  </svg>
 </header>
 
 <section id="about">
