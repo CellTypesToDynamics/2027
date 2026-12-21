@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="COSYNE 2027 Workshop (proposed): What makes a mechanism? Exploring connections between neural circuits and population dynamics across model organisms.">
+  <title>What makes a mechanism? — COSYNE 2027 Workshop</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --text: #1a1a1a;
+      --text-light: #555;
+      --border: #e0e0e0;
+      --bg-light: #f7f7f7;
+      --circuit: #b4532a;       /* warm: circuits / cell types */
+      --circuit-bg: #fbf1ec;
+      --population: #2f5fa8;    /* cool: population dynamics */
+      --population-bg: #eef3fb;
+      --link: #0055aa;
+      --max-w: 960px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+
+    body {
+      font-family: var(--font);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Draft notice */
+    .notice {
+      background: #fff8e1;
+      border-bottom: 1px solid #f0e0a8;
+      color: #6b5500;
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 0.45rem 1rem;
+    }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: #fff; border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.5rem;
+      display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
+    }
+    nav a { font-size: 0.9rem; font-weight: 500; color: var(--text); }
+    nav a:hover { color: var(--link); text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.75rem 1.5rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: 2.9rem;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+    .hero .tagline {
+      font-size: 1.2rem;
+      color: var(--text-light);
+      line-height: 1.45;
+      margin-bottom: 1.1rem;
+    }
+    .hero .meta {
+      font-size: 0.95rem;
+      color: var(--text-light);
+    }
+    .hero .meta strong { color: var(--text); font-weight: 600; }
+    .hero svg { width: 100%; height: auto; display: block; }
+
+    /* Sections */
+    section {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+    }
+    section + section { border-top: 1px solid var(--border); }
+    .hero + section { padding-top: 1.25rem; }
+
+    h2 { font-size: 1.4rem; margin-bottom: 1.25rem; }
+    h3 { font-size: 1.05rem; margin: 1.75rem 0 0.6rem; }
+
+    p + p { margin-top: 1rem; }
+    .muted { color: var(--text-light); }
+    .small { font-size: 0.9rem; }
+
+    /* Two paradigms */
+    .paradigms {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1rem;
+      align-items: stretch;
+      margin: 1.75rem 0 1.5rem;
+    }
+    .paradigm {
+      border-radius: 8px;
+      padding: 1.1rem 1.25rem;
+      border: 1px solid;
+    }
+    .paradigm.circuit { background: var(--circuit-bg); border-color: #efd5c8; }
+    .paradigm.population { background: var(--population-bg); border-color: #cfdcf1; }
+    .paradigm .label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+    .paradigm.circuit .label { color: var(--circuit); }
+    .paradigm.population .label { color: var(--population); }
+    .paradigm .def { font-weight: 600; margin-bottom: 0.45rem; line-height: 1.4; }
+    .paradigm .gap { font-size: 0.9rem; color: var(--text-light); }
+    .bridge {
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; color: #999; font-weight: 300;
+    }
+
+    /* Chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; }
+    .chip {
+      font-size: 0.85rem;
+      border: 1px solid var(--border);
+      background: var(--bg-light);
+      border-radius: 999px;
+      padding: 0.2rem 0.75rem;
+    }
+
+    /* Cards grid */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .card .photo {
+      width: 72px; height: 96px;
+      border-radius: 8px;
+      background: #e9e9e9;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .card .photo.placeholder {
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 600; font-size: 1.2rem; color: #888;
+    }
+    .card .info { min-width: 0; }
+    .card .name { font-weight: 600; margin-bottom: 0.1rem; }
+    .card .inst { color: var(--text-light); font-size: 0.9rem; margin-bottom: 0.45rem; }
+    .card .talk { font-size: 0.9rem; font-style: italic; line-height: 1.45; }
+    .card .email { font-size: 0.85rem; }
+
+    /* Organizer cards (wider) */
+    .org-cards { display: grid; grid-template-columns: 1fr; gap: 1.25rem; margin-top: 1rem; }
+    .org-card .photo { width: 96px; height: 128px; }
+    .org-card .bio { font-size: 0.93rem; margin-top: 0.5rem; }
+    details { margin-top: 0.6rem; font-size: 0.88rem; }
+    summary { cursor: pointer; color: var(--link); font-weight: 500; }
+    details ul { margin: 0.5rem 0 0 1.1rem; }
+    details li { margin-bottom: 0.35rem; }
+
+    /* Schedule table */
+    .schedule-wrap { overflow-x: auto; margin-top: 1rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--bg-light); font-weight: 600; }
+    td:first-child { white-space: nowrap; }
+    tr.break-row { background: var(--bg-light); }
+    tr.break-row td { font-style: italic; color: var(--text-light); }
+    tr.session-row td {
+      font-weight: 700; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase;
+      padding-top: 1.1rem;
+    }
+    tr.session-row.s1 td { color: var(--circuit); }
+    tr.session-row.s2 td { color: var(--population); }
+    tr.panel-row td { background: #f3f0fa; }
+
+    /* Lists */
+    .questions { list-style: none; margin-top: 0.75rem; }
+    .questions li {
+      border-left: 3px solid #b9a6e0;
+      padding: 0.35rem 0 0.35rem 0.9rem;
+      margin-bottom: 0.75rem;
+      font-style: italic;
+    }
+
+    .format-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0 1.25rem;
+    }
+    .format-item {
+      background: var(--bg-light);
+      border-radius: 6px;
+      padding: 0.9rem 1rem;
+    }
+    .format-item .big { font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
+    .format-item .desc { font-size: 0.88rem; color: var(--text-light); }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.85rem;
+      color: var(--text-light);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding-top: 1.75rem; }
+      .hero h1 { font-size: 2.1rem; }
+      .hero .tagline { font-size: 1.05rem; }
+      .paradigms { grid-template-columns: 1fr; }
+      .bridge { transform: rotate(90deg); }
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="notice">Proposed workshop &mdash; speakers and schedule are tentative.</div>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#speakers">Speakers</a>
+  <a href="#schedule">Schedule</a>
+  <a href="#participate">Participate</a>
+  <a href="#organizers">Organizers</a>
+</nav>
+
+<header class="hero">
+  <div>
+    <h1>What makes a mechanism?</h1>
+    <div class="tagline">Exploring connections between neural circuits and population dynamics across model organisms</div>
+    <div class="meta"><strong>COSYNE 2027 Workshop</strong><br>Date and location to be announced</div>
+  </div>
+
+  <!-- Illustration: a cell type-specific circuit (left) and population trajectories in state space (right) -->
+  <svg viewBox="0 0 1000 380" role="img" aria-labelledby="hero-title hero-desc">
+    <title id="hero-title">Circuits and population dynamics</title>
+    <desc id="hero-desc">Left: a small circuit of excitatory (triangles) and inhibitory (circles) neurons. Right: neural population trajectories in a low-dimensional state space. A dashed arrow with a question mark links the two.</desc>
+    <defs>
+      <marker id="exc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#7a3a1d"/>
+      </marker>
+      <marker id="inh" viewBox="0 0 4 12" refX="2" refY="6" markerWidth="4" markerHeight="10" orient="auto">
+        <rect x="0" y="0" width="4" height="12" fill="#b4532a"/>
+      </marker>
+      <marker id="traj" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#2f5fa8"/>
+      </marker>
+      <marker id="bridge-end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#888"/>
+      </marker>
+      <linearGradient id="tgrad" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="#9db6dd"/>
+        <stop offset="1" stop-color="#2f5fa8"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Circuit -->
+    <g stroke-width="3" fill="none">
+      <!-- excitatory connections -->
+      <line x1="118" y1="112" x2="196" y2="166" stroke="#7a3a1d" marker-end="url(#exc)"/>
+      <line x1="118" y1="262" x2="196" y2="206" stroke="#7a3a1d" marker-end="url(#exc)"/>
+      <line x1="122" y1="98"  x2="300" y2="98"  stroke="#7a3a1d" marker-end="url(#exc)"/>
+      <line x1="122" y1="272" x2="304" y2="272" stroke="#7a3a1d" marker-end="url(#exc)"/>
+      <line x1="342" y1="132" x2="342" y2="240" stroke="#7a3a1d" marker-end="url(#exc)"/>
+      <!-- inhibitory connections -->
+      <line x1="244" y1="168" x2="306" y2="128" stroke="#b4532a" marker-end="url(#inh)"/>
+      <line x1="244" y1="198" x2="302" y2="240" stroke="#b4532a" marker-end="url(#inh)"/>
+    </g>
+    <!-- neurons -->
+    <g>
+      <path d="M 95 72 L 125 122 L 65 122 Z" fill="#7a3a1d"/>
+      <path d="M 95 236 L 125 286 L 65 286 Z" fill="#7a3a1d"/>
+      <path d="M 342 72 L 372 122 L 312 122 Z" fill="#7a3a1d"/>
+      <circle cx="222" cy="185" r="22" fill="#e9a07c"/>
+      <circle cx="338" cy="272" r="22" fill="#e9a07c"/>
+    </g>
+    <text x="210" y="345" text-anchor="middle" font-family="inherit" font-size="22" font-weight="600" fill="#b4532a">circuit of cell types</text>
+
+    <!-- Bridge -->
+    <path d="M 430 160 Q 500 110 570 160" stroke="#888" stroke-width="2.5" stroke-dasharray="7 6" fill="none" marker-start="url(#bridge-end)" marker-end="url(#bridge-end)"/>
+    <text x="500" y="200" text-anchor="middle" font-family="Georgia, serif" font-size="46" fill="#888">?</text>
+
+    <!-- Population state space -->
+    <g stroke="#bbb" stroke-width="2" fill="none">
+      <line x1="640" y1="300" x2="960" y2="300"/>
+      <line x1="640" y1="300" x2="640" y2="50"/>
+      <line x1="640" y1="300" x2="760" y2="225" stroke-dasharray="4 5"/>
+    </g>
+    <g fill="none" stroke="url(#tgrad)" stroke-width="3.5" stroke-linecap="round">
+      <path d="M 700 270 C 650 170 770 70 860 105 S 940 250 820 262" marker-end="url(#traj)"/>
+      <path d="M 718 262 C 682 185 780 105 850 132 S 905 240 812 250" marker-end="url(#traj)" opacity="0.8"/>
+      <path d="M 738 255 C 712 200 790 140 840 160 S 870 232 806 240" marker-end="url(#traj)" opacity="0.6"/>
+    </g>
+    <g fill="#9db6dd">
+      <circle cx="700" cy="270" r="6"/>
+      <circle cx="718" cy="262" r="6"/>
+      <circle cx="738" cy="255" r="6"/>
+    </g>
+    <text x="800" y="345" text-anchor="middle" font-family="inherit" font-size="22" font-weight="600" fill="#2f5fa8">population dynamics</text>
+  </svg>
+</header>
+
+<section id="about">
+  <h2>About</h2>
+  <p>In systems neuroscience, we seek the mechanisms that drive behavior, yet the field does not agree on what counts as a &ldquo;mechanism.&rdquo; In one tradition, a mechanism is a circuit: neuroscientists assemble it from the known connectivity of identified cell types and test whether it can perform a task-relevant computation. More recently, large-scale recordings have led many to define a mechanism as the dynamical landscape that neural populations trace out during behavior.</p>
+
+  <div class="paradigms">
+    <div class="paradigm circuit">
+      <div class="label">Circuit paradigm</div>
+      <div class="def">A mechanism is a circuit assembled from the connectivity of identified cell types.</div>
+      <div class="gap">Often evaluated without regard to the population activity structure it predicts.</div>
+    </div>
+    <div class="bridge" aria-hidden="true">&harr;</div>
+    <div class="paradigm population">
+      <div class="label">Population paradigm</div>
+      <div class="def">A mechanism is the dynamical landscape that neural populations trace out during behavior.</div>
+      <div class="gap">Usually described without regard to the cell types that generate it.</div>
+    </div>
+  </div>
+
+  <p>These two paradigms each claim to explain how the brain drives behavior, yet each leaves out what the other provides. New methodological and theoretical approaches now make it possible to unite them, but the bridge between them has yet to be built.</p>
+  <p>This workshop aims to begin building it. We bring together experimentalists and theorists whose work spans the divide between cell type-specific circuits and population activity, and we pose the two paradigms side by side, asking our speakers&mdash;and the audience&mdash;to reconcile the dichotomies that arise. In contrast to previous years&rsquo; workshops, which focused on particular experimental approaches or aspects of modeling, this workshop focuses on the notion of a mechanism itself, at two levels of abstraction.</p>
+
+  <h3>Behaviors across six model organisms</h3>
+  <p class="small muted">We will examine how each paradigm has been used to explain diverse behaviors&mdash;including food caching, compositional song production, and mnemonic working memory&mdash;in:</p>
+  <div class="chips">
+    <span class="chip">Fruit flies</span>
+    <span class="chip">Black-capped chickadees</span>
+    <span class="chip">Zebra finches</span>
+    <span class="chip">Cowbirds</span>
+    <span class="chip">Mice</span>
+    <span class="chip">Macaques</span>
+  </div>
+
+  <h3>Techniques that connect circuits and populations</h3>
+  <div class="chips">
+    <span class="chip">Cell type identification</span>
+    <span class="chip">High-density electrophysiology</span>
+    <span class="chip">Optogenetics</span>
+    <span class="chip">Two-photon imaging</span>
+    <span class="chip">Connectome-constrained modeling</span>
+  </div>
+</section>
+
+<section id="speakers">
+  <h2>Speakers</h2>
+  <div class="cards">
+    <div class="card">
+      <img class="photo" src="images/michael-long.jpg" alt="Michael Long">
+      <div class="info">
+        <div class="name">Michael Long</div>
+        <div class="inst">New York University</div>
+        <div class="talk">Compositional control of vocal production in the cowbird</div>
+      </div>
+    </div>
+    <div class="card">
+      <img class="photo" src="images/tatiana-engel.jpg" alt="Tatiana Engel">
+      <div class="info">
+        <div class="name">Tatiana Engel</div>
+        <div class="inst">Princeton University</div>
+        <div class="talk">Unifying neural population dynamics, manifold geometry, and single-cell selectivity</div>
+      </div>
+    </div>
+    <div class="card">
+      <img class="photo" src="images/albert-wakhloo.jpg" alt="Albert Wakhloo">
+      <div class="info">
+        <div class="name">Albert Wakhloo</div>
+        <div class="inst">Columbia University</div>
+        <div class="talk">Inhibitory mechanism for generating hippocampal memory signals in food-caching birds <span class="muted">(with Roman Husz&aacute;r)</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <img class="photo" src="images/dionnet-bhatti-mazo.jpg" alt="Dionnet Bhatti Mazo">
+      <div class="info">
+        <div class="name">Dionnet Bhatti Mazo</div>
+        <div class="inst">Rockefeller University</div>
+        <div class="talk">Feature-specific threat coding in lateral septum guides defensive action</div>
+      </div>
+    </div>
+    <div class="card">
+      <img class="photo" src="images/chand-chandrasekaran.jpg" alt="Chand Chandrasekaran">
+      <div class="info">
+        <div class="name">Chand Chandrasekaran</div>
+        <div class="inst">Boston University</div>
+        <div class="talk">Cell-type specific dynamics underlying working memory</div>
+      </div>
+    </div>
+    <div class="card">
+      <img class="photo" src="images/bing-brunton.jpg" alt="Bing Brunton">
+      <div class="info">
+        <div class="name">Bing Brunton</div>
+        <div class="inst">University of Washington</div>
+        <div class="talk">Circuits and mechanisms underlying closed-loop sensorimotor control in the fly nerve cord connectome</div>
+      </div>
+    </div>
+    <div class="card">
+      <img class="photo" src="images/sam-muscinelli.jpg" alt="Sam Muscinelli">
+      <div class="info">
+        <div class="name">Sam Muscinelli</div>
+        <div class="inst">University of Chicago</div>
+        <div class="talk">Correlated degree, decorrelated responses: how cell-type specific connectivity shapes network responses</div>
+      </div>
+    </div>
+    <div class="card">
+      <img class="photo" src="images/sofie-ahrlund-richter.jpg" alt="Sofie &Auml;hrlund-Richter">
+      <div class="info">
+        <div class="name">Sofie &Auml;hrlund-Richter</div>
+        <div class="inst">Massachusetts Institute of Technology</div>
+        <div class="talk">Connecting circuits and population codes through simultaneous imaging of cortical output pathways</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="schedule">
+  <h2>Schedule</h2>
+
+  <div class="format-grid">
+    <div class="format-item"><div class="big">8 talks</div><div class="desc">25 minutes each, followed by 10 minutes of questions</div></div>
+    <div class="format-item"><div class="big">Lunch with a speaker</div><div class="desc">Small-group lunches for trainees and speakers</div></div>
+    <div class="format-item"><div class="big">30-minute panel</div><div class="desc">Where is each paradigm useful, where does it fall short, and how do we bridge them?</div></div>
+  </div>
+
+  <p class="small muted">Tentative schedule. Times and talk order will be finalized once the workshop date is set.</p>
+  <div class="schedule-wrap">
+    <table>
+      <thead>
+        <tr><th>Time</th><th>Speaker</th><th>Talk</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>9:30 – 9:35</td><td>Roman Husz&aacute;r &amp; Kenji Lee</td><td>Welcome: what makes a mechanism?</td></tr>
+
+        <tr class="session-row s1"><td colspan="3">Session I &middot; Circuits of identified cell types</td></tr>
+        <tr><td>9:35 – 10:10</td><td>Bing Brunton</td><td>Circuits and mechanisms underlying closed-loop sensorimotor control in the fly nerve cord connectome</td></tr>
+        <tr><td>10:10 – 10:45</td><td>Albert Wakhloo</td><td>Inhibitory mechanism for generating hippocampal memory signals in food-caching birds</td></tr>
+        <tr class="break-row"><td>10:45 – 10:55</td><td colspan="2">Coffee break</td></tr>
+        <tr><td>10:55 – 11:30</td><td>Dionnet Bhatti Mazo</td><td>Feature-specific threat coding in lateral septum guides defensive action</td></tr>
+        <tr><td>11:30 – 12:05</td><td>Michael Long</td><td>Compositional control of vocal production in the cowbird</td></tr>
+        <tr class="break-row"><td>12:05 – 3:00</td><td colspan="2">Lunch with a speaker (sign-up required)</td></tr>
+
+        <tr class="session-row s2"><td colspan="3">Session II &middot; From cell types to population dynamics</td></tr>
+        <tr><td>3:00 – 3:35</td><td>Sofie &Auml;hrlund-Richter</td><td>Connecting circuits and population codes through simultaneous imaging of cortical output pathways</td></tr>
+        <tr><td>3:35 – 4:10</td><td>Chand Chandrasekaran</td><td>Cell-type specific dynamics underlying working memory</td></tr>
+        <tr class="break-row"><td>4:10 – 4:20</td><td colspan="2">Coffee break</td></tr>
+        <tr><td>4:20 – 4:55</td><td>Sam Muscinelli</td><td>Correlated degree, decorrelated responses: how cell-type specific connectivity shapes network responses</td></tr>
+        <tr><td>4:55 – 5:30</td><td>Tatiana Engel</td><td>Unifying neural population dynamics, manifold geometry, and single-cell selectivity</td></tr>
+
+        <tr class="panel-row"><td>5:30 – 6:00</td><td>All speakers</td><td><strong>Panel discussion:</strong> what makes a mechanism?</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="participate">
+  <h2>Participate</h2>
+
+  <h3 style="margin-top:0">Panel discussion</h3>
+  <p>The workshop closes with a 30-minute panel to clarify in which settings each paradigm is most useful, the limitations of each, and how bridges can be built between them. Questions might include:</p>
+  <ul class="questions">
+    <li>If population dynamics are entirely predictive of behavior, do we need cell types?</li>
+    <li>Do precise cell type-specific circuits only work for simpler organisms and refined behaviors?</li>
+    <li>Do population-dynamics approaches only work for flexible behavior and mammalian cortex?</li>
+  </ul>
+  <p>The final questions will be chosen from a <strong>pre-workshop survey</strong> of the speakers and the wider neuroscience community, to locate where the greatest divisions lie. <span class="muted">Survey link coming soon.</span></p>
+
+  <h3>Lunch with a speaker</h3>
+  <p>Representation among speakers is only one part of equity; access to speakers matters too. During the lunch break we will host small-group lunches where attendees, especially trainees, can talk at length with several speakers about their science and about careers in neuroscience. <span class="muted">Sign-up details coming soon.</span></p>
+
+  <h3>Who should attend</h3>
+  <p>This workshop is for experimentalists and theorists interested in linking cell type-specific circuits with the population activity that underlies behavior, including:</p>
+  <ul style="margin: 0.6rem 0 0 1.25rem;">
+    <li>Experimentalists using large-scale electrophysiology or imaging who want to infer circuits from their data;</li>
+    <li>Experimentalists with cell type-specific access who want to examine how connectivity induces dynamical motifs;</li>
+    <li>Theorists who want to use experimental data to constrain models of computation and behavior;</li>
+    <li>Anyone working on ethologically relevant behaviors across species.</li>
+  </ul>
+  <p style="margin-top:1rem">Trainees are especially welcome: many of these approaches have only recently become feasible, and half of our speakers are postdocs or graduate students.</p>
+</section>
+
+<section id="organizers">
+  <h2>Organizers</h2>
+  <div class="org-cards">
+    <div class="card org-card">
+      <img class="photo" src="images/roman-huszar.jpg" alt="Roman Husz&aacute;r">
+      <div class="info">
+        <div class="name">Roman Husz&aacute;r</div>
+        <div class="inst">Columbia University</div>
+        <div class="email">rh3292 [at] columbia [dot] edu</div>
+        <p class="bio">Roman Husz&aacute;r is a postdoc in the Aronov Lab at Columbia University, where he studies the circuits that support episodic memory in food-caching black-capped chickadees. He received his Ph.D. in Neural Science from New York University and his B.A. in Neuroscience from Dartmouth College. During his Ph.D. with Dr. Gy&ouml;rgy Buzs&aacute;ki, he combined techniques from developmental neurobiology and systems neuroscience to show that activity in the rodent hippocampus is constrained by the progression of embryonic development, which shapes the encoding of new spatial memories in adult animals. He also developed methods for analyzing long-term fluctuations in effective connectivity between monosynaptically connected neurons in vivo. His current work explores how inhibitory diversity in the chickadee hippocampus supports the formation of sparse, episode-specific activity during food caching.</p>
+        <details>
+          <summary>Selected publications</summary>
+          <ul>
+            <li>Husz&aacute;r, R.*, Kirsanov, A.*, et al. Developmentally defined subcircuits in the hippocampus support spatial learning. <em>Neuron</em> (2026). <a href="https://doi.org/10.1016/j.neuron.2026.07.023">doi:10.1016/j.neuron.2026.07.023</a></li>
+            <li>Husz&aacute;r, R., Zhang, Y., Blockus, H., Buzs&aacute;ki, G. Preconfigured dynamics in the hippocampus are guided by embryonic birthdate and rate of neurogenesis. <em>Nature Neuroscience</em> 25, 1201&ndash;1212 (2022).</li>
+            <li>McKenzie, S.*, Husz&aacute;r, R.*, et al. Preexisting hippocampal network dynamics constrain optogenetically induced place fields. <em>Neuron</em> 109, 1040&ndash;1054 (2021).</li>
+            <li>Noguchi, A.*, Husz&aacute;r, R.*, et al. Inhibition allocates spikes during hippocampal ripples. <em>Nature Communications</em> 13, 1&ndash;14 (2022).</li>
+          </ul>
+          <p class="small muted" style="margin-top:0.4rem">*equal contribution</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="card org-card">
+      <img class="photo" src="images/kenji-lee.jpg" alt="Kenji Lee">
+      <div class="info">
+        <div class="name">Kenji Lee</div>
+        <div class="inst">Boston University</div>
+        <div class="email">kenjilee [at] bu [dot] edu</div>
+        <p class="bio">Kenji Lee is a postdoc in neuroscience at Boston University, where he studies the activity of identified cell types in the context of nonhuman primate decision-making tasks. Previously, he studied cellular dynamics in the mouse visual cortex as a Research Associate at the Allen Institute for Brain Science. He received his M.S. in Applied Mathematics at the University of Washington and B.S. in Biochemistry and Mathematics at the University of Puget Sound. During his Ph.D., he developed WaveMAP and PhysMAP, two methods for classifying cell types based on waveform shapes and spiking information. He currently conducts experiments recording from the prefrontal cortex with the aim of understanding how perceptual information is transformed into motor action and the role of cell types in this process. He previously co-organized the <a href="https://celltypestospikesworkshop.github.io/2026/">&ldquo;Bridging the gap between cell types and spike trains&rdquo;</a> workshop at COSYNE 2026.</p>
+        <details>
+          <summary>Selected publications</summary>
+          <ul>
+            <li>Lee, E. K. et al. Non-linear dimensionality reduction on extracellular waveforms reveals cell type diversity in premotor cortex. <em>eLife</em> 10, e67490 (2021).</li>
+            <li>Lee, K., Carr, N., Perliss, A., Chandrasekaran, C. WaveMAP for identifying putative cell types from in vivo electrophysiology. <em>STAR Protocols</em> 4, 102320 (2023).</li>
+            <li>Lee, E. K. et al. A multimodal approach for visualization and identification of electrophysiological cell types in vivo. <em>Nature Communications</em> (2026).</li>
+            <li>Wang, T., Lee, E. K., et al. Distinct neural dynamics in prefrontal and premotor cortex during flexible perceptual decisions. In review (2026).</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  COSYNE 2027 Workshop (proposed) &middot; <a href="https://celltypestospikesworkshop.github.io/2026/">Previous workshop: COSYNE 2026</a>
+</footer>
+
+</body>
+</html>
