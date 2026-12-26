@@ -56,26 +56,21 @@
 
     /* Hero */
     .hero {
-      position: relative;
       max-width: 1000px;
       margin: 0 auto;
+    }
+    /* Both images share one 1876x860 canvas, so they line up when stacked */
+    .hero-art {
+      position: relative;
+      aspect-ratio: 1876 / 815;
       overflow: hidden;
     }
-    .hero-img {
-      display: block;
-      width: 100%;
-      height: auto;
-      -webkit-mask-image: linear-gradient(to right, black 30%, transparent 80%);
-      mask-image: linear-gradient(to right, black 30%, transparent 80%);
+    .hero-art img { position: absolute; top: 0; left: 0; width: 100%; height: auto; }
+    .hero-art .cells {
+      -webkit-mask-image: linear-gradient(to right, black 41%, transparent 52%);
+      mask-image: linear-gradient(to right, black 41%, transparent 52%);
     }
-    .hero-text {
-      position: absolute;
-      top: 0; bottom: 0; right: 0;
-      width: 52%;
-      display: flex; flex-direction: column; justify-content: center;
-      text-align: right;
-      padding: 1.5rem 2.75rem 1.5rem 0;
-    }
+    .hero-text { padding: 1rem 2.75rem 1.5rem; }
     .hero h1 {
       font-size: 2.9rem;
       font-weight: 700;
@@ -239,8 +234,7 @@
     }
 
     @media (max-width: 760px) {
-      .hero-img { -webkit-mask-image: none; mask-image: none; }
-      .hero-text { position: static; width: auto; text-align: left; padding: 1.25rem 1.5rem 1.5rem; }
+      .hero-text { padding: 1.25rem 1.5rem 1.5rem; }
       .hero { padding-top: 1.75rem; }
       .hero h1 { font-size: 2.1rem; }
       .hero .tagline { font-size: 1.05rem; }
@@ -263,7 +257,10 @@
 </nav>
 
 <header class="hero">
-  <img class="hero-img" src="images/striatal-cell-types.png" width="1876" height="860" alt="Illustration of two striatal cell types, each with its spike train, recorded by a Neuropixels probe">
+  <div class="hero-art">
+    <img class="cells" src="images/striatal-cell-types.png" width="1876" height="860" alt="Illustration of two striatal cell types, each with its spike train, recorded by a Neuropixels probe">
+    <img src="images/dynamical-landscape.svg" width="1876" height="860" alt="Illustration of a dynamical landscape: two neural trajectories, orange and blue, flow across a curved surface into separate basins">
+  </div>
   <div class="hero-text">
     <h1>What makes a mechanism?</h1>
     <div class="tagline">Exploring connections between neural circuits and population dynamics across model organisms</div>
