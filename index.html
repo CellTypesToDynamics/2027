@@ -59,17 +59,14 @@
       max-width: 1000px;
       margin: 0 auto;
     }
-    /* Both images share one 1876x860 canvas, so they line up when stacked */
+    /* Three layers (surface, cells, trajectories) share one 1520x860 canvas, so they line up when stacked */
     .hero-art {
       position: relative;
-      aspect-ratio: 1876 / 815;
+      max-width: 900px;
+      aspect-ratio: 1520 / 815;
       overflow: hidden;
     }
     .hero-art img { position: absolute; top: 0; left: 0; width: 100%; height: auto; }
-    .hero-art .cells {
-      -webkit-mask-image: linear-gradient(to right, black 41%, transparent 52%);
-      mask-image: linear-gradient(to right, black 41%, transparent 52%);
-    }
     .hero-text { padding: 1rem 2.75rem 1.5rem; }
     .hero h1 {
       font-size: 2.9rem;
@@ -258,8 +255,9 @@
 
 <header class="hero">
   <div class="hero-art">
-    <img class="cells" src="images/striatal-cell-types.png" width="1876" height="860" alt="Illustration of two striatal cell types, each with its spike train, recorded by a Neuropixels probe">
-    <img src="images/dynamical-landscape.svg" width="1876" height="860" alt="Illustration of a dynamical landscape: two neural trajectories, orange and blue, flow across a curved surface into separate basins">
+    <img src="images/dynamical-landscape.svg" width="1520" height="860" alt="">
+    <img src="images/cell-types-on-landscape.png" width="1520" height="860" alt="Illustration of two striatal cell types recorded by a Neuropixels probe. Each cell's spike train leads into a trajectory, one orange and one blue, that flows across a curved surface into its own basin">
+    <img src="images/trajectories.svg" width="1520" height="860" alt="">
   </div>
   <div class="hero-text">
     <h1>What makes a mechanism?</h1>
