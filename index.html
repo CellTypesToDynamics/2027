@@ -56,9 +56,25 @@
 
     /* Hero */
     .hero {
-      max-width: var(--max-w);
+      position: relative;
+      max-width: 1000px;
       margin: 0 auto;
-      padding: 2.75rem 1.5rem 1.5rem;
+      overflow: hidden;
+    }
+    .hero-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      -webkit-mask-image: linear-gradient(to right, black 30%, transparent 80%);
+      mask-image: linear-gradient(to right, black 30%, transparent 80%);
+    }
+    .hero-text {
+      position: absolute;
+      top: 0; bottom: 0; right: 0;
+      width: 52%;
+      display: flex; flex-direction: column; justify-content: center;
+      text-align: right;
+      padding: 1.5rem 2.75rem 1.5rem 0;
     }
     .hero h1 {
       font-size: 2.9rem;
@@ -223,6 +239,8 @@
     }
 
     @media (max-width: 760px) {
+      .hero-img { -webkit-mask-image: none; mask-image: none; }
+      .hero-text { position: static; width: auto; text-align: left; padding: 1.25rem 1.5rem 1.5rem; }
       .hero { padding-top: 1.75rem; }
       .hero h1 { font-size: 2.1rem; }
       .hero .tagline { font-size: 1.05rem; }
@@ -245,10 +263,11 @@
 </nav>
 
 <header class="hero">
-  <div>
+  <img class="hero-img" src="images/striatal-cell-types.png" width="1876" height="860" alt="Illustration of two striatal cell types, each with its spike train, recorded by a Neuropixels probe">
+  <div class="hero-text">
     <h1>What makes a mechanism?</h1>
     <div class="tagline">Exploring connections between neural circuits and population dynamics across model organisms</div>
-    <div class="meta"><strong>COSYNE 2027 Workshop</strong><br>Date and location to be announced</div>
+    <div class="meta"><strong>COSYNE 2027 Workshop</strong><br>Old Montreal, Montreal, Canada<br>Date to be announced</div>
   </div>
 </header>
 
