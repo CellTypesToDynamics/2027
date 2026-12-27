@@ -61,16 +61,20 @@
       margin: 0 auto;
     }
     /* Three layers (surface, cells, trajectories) share one 1876x860 canvas, so they line up when stacked.
-       The surface fades out on the right, underneath the title. */
+       The surface fades out from the arrow tips onward, underneath the title. */
     .hero-art {
       position: relative;
       aspect-ratio: 1876 / 860;
       overflow: hidden;
     }
     .hero-art img { position: absolute; top: 0; left: 0; width: 100%; height: auto; }
+    .hero-art .surface {
+      -webkit-mask-image: linear-gradient(to right, black 43%, rgba(0,0,0,0.58) 49%, rgba(0,0,0,0.34) 54%, rgba(0,0,0,0.3) 62%);
+      mask-image: linear-gradient(to right, black 43%, rgba(0,0,0,0.58) 49%, rgba(0,0,0,0.34) 54%, rgba(0,0,0,0.3) 62%);
+    }
     .hero-text {
       position: absolute;
-      top: 0; right: 2.75rem; bottom: 0;
+      top: 0; right: 16%; bottom: 0;
       width: 37%;
       display: flex;
       flex-direction: column;
@@ -245,6 +249,7 @@
       /* No room beside the art: enlarge it (cropping the faded side) and put the title below */
       .hero { padding-top: 1rem; overflow: hidden; }
       .hero-art { width: 150%; }
+      .hero-art .surface { -webkit-mask-image: none; mask-image: none; }
       .hero-text { position: static; width: auto; padding: 0.75rem 1.5rem 1.5rem; }
       .paradigms { grid-template-columns: 1fr; }
       .bridge { transform: rotate(90deg); }
@@ -266,7 +271,7 @@
 
 <header class="hero">
   <div class="hero-art">
-    <img src="images/dynamical-landscape.svg" width="1876" height="860" alt="">
+    <img class="surface" src="images/dynamical-landscape.svg" width="1876" height="860" alt="">
     <img src="images/cell-types-on-landscape.png" width="1876" height="860" alt="Illustration of two striatal cell types recorded by a Neuropixels probe. Each cell's spike train leads into a trajectory, one orange and one blue, that flows across a curved surface into its own basin">
     <img src="images/trajectories.svg" width="1876" height="860" alt="">
   </div>
