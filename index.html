@@ -69,9 +69,12 @@
     }
     .hero-art img { position: absolute; top: 0; left: 0; width: 100%; height: auto; }
     .hero-art .surface {
-      -webkit-mask-image: linear-gradient(to right, black 43%, rgba(0,0,0,0.58) 49%, rgba(0,0,0,0.34) 54%, rgba(0,0,0,0.3) 62%);
-      mask-image: linear-gradient(to right, black 43%, rgba(0,0,0,0.58) 49%, rgba(0,0,0,0.34) 54%, rgba(0,0,0,0.3) 62%);
+      -webkit-mask-image: linear-gradient(to right, black 44%, rgba(0,0,0,0.74) 54%, rgba(0,0,0,0.5) 64%);
+      mask-image: linear-gradient(to right, black 44%, rgba(0,0,0,0.74) 54%, rgba(0,0,0,0.5) 64%);
     }
+    /* White glow behind the title, drawn by the script at the end of the page: the closer the surface
+       gets to a line of text, the more it fades. It sits below the cells and arrows, which stay solid. */
+    .hero-art .fade { position: absolute; inset: 0; width: 100%; height: 100%; }
     .hero-text {
       position: absolute;
       top: 0; right: 16%; bottom: 12%;  /* sits a little above centre */
@@ -272,6 +275,7 @@
 <header class="hero">
   <div class="hero-art">
     <img class="surface" src="images/dynamical-landscape.svg" width="1876" height="860" alt="">
+    <svg class="fade" aria-hidden="true"></svg>
     <img src="images/cell-types-on-landscape.png" width="1876" height="860" alt="Illustration of two striatal cell types recorded by a Neuropixels probe. Each cell's spike train leads into a trajectory, one orange and one blue, that flows across a curved surface into its own basin">
     <img src="images/trajectories.svg" width="1876" height="860" alt="">
   </div>
@@ -507,5 +511,29 @@
   COSYNE 2027 Workshop &middot; <a href="https://celltypestospikesworkshop.github.io/2026/">Previous workshop: COSYNE 2026</a>
 </footer>
 
+<script>
+  // Fade the hero surface by its distance from the title: one soft white shape per line of text, redrawn whenever the layout changes
+  (function () {
+    var art = document.querySelector('.hero-art'), text = document.querySelector('.hero-text'), svg = art.querySelector('.fade');
+    function draw() {
+      var a = art.getBoundingClientRect(), k = a.width / 1000, range = document.createRange(), lines = [];
+      text.querySelectorAll('h1, .tagline, .meta').forEach(function (el) {
+        range.selectNodeContents(el);
+        Array.prototype.push.apply(lines, range.getClientRects());
+      });
+      function layer(pad, blur, opacity, id) {
+        return '<filter id="' + id + '" filterUnits="userSpaceOnUse" x="0" y="0" width="' + a.width + '" height="' + a.height + '"><feGaussianBlur stdDeviation="' + blur * k + '"/></filter>' +
+          '<g filter="url(#' + id + ')" fill="#fff" opacity="' + opacity + '">' + lines.map(function (r) {
+            return '<rect x="' + (r.left - a.left - pad * k) + '" y="' + (r.top - a.top - pad * k * 0.6) + '" width="' + (r.width + 2 * pad * k) + '" height="' + (r.height + 1.2 * pad * k) + '" rx="' + 12 * k + '"/>';
+          }).join('') + '</g>';
+      }
+      svg.innerHTML = layer(34, 46, 0.85, 'fade-far') + layer(10, 16, 0.7, 'fade-near');
+    }
+    draw();
+    new ResizeObserver(draw).observe(text);
+    new ResizeObserver(draw).observe(art);
+    if (document.fonts) document.fonts.ready.then(draw);
+  })();
+</script>
 </body>
 </html>
