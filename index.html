@@ -56,36 +56,47 @@
 
     /* Hero */
     .hero {
+      position: relative;
       max-width: 1000px;
       margin: 0 auto;
     }
-    /* Three layers (surface, cells, trajectories) share one 1520x860 canvas, so they line up when stacked */
+    /* Three layers (surface, cells, trajectories) share one 1876x860 canvas, so they line up when stacked.
+       The surface fades out on the right, underneath the title. */
     .hero-art {
       position: relative;
-      max-width: 900px;
-      aspect-ratio: 1520 / 815;
+      aspect-ratio: 1876 / 860;
       overflow: hidden;
     }
     .hero-art img { position: absolute; top: 0; left: 0; width: 100%; height: auto; }
-    .hero-text { padding: 1rem 2.75rem 1.5rem; }
+    .hero-text {
+      position: absolute;
+      top: 0; right: 2.75rem; bottom: 0;
+      width: 37%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+      text-align: right;
+    }
     .hero h1 {
-      font-size: 2.9rem;
+      font-size: clamp(2rem, 4.7vw, 3rem);
       font-weight: 700;
-      line-height: 1.15;
-      margin-bottom: 0.75rem;
+      line-height: 1.2;
+      margin-bottom: 0.8rem;
       letter-spacing: -0.01em;
     }
     .hero .tagline {
-      font-size: 1.2rem;
+      font-size: clamp(0.92rem, 1.75vw, 1.12rem);
       color: var(--text-light);
       line-height: 1.45;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1rem;
+      text-wrap: balance;
     }
     .hero .meta {
-      font-size: 0.95rem;
+      font-size: clamp(0.85rem, 1.5vw, 1rem);
       color: var(--text-light);
     }
-    .hero .meta strong { color: var(--text); font-weight: 600; }
+    .hero .meta strong { font-size: 1.15em; color: var(--text); font-weight: 600; }
 
     /* Sections */
     section {
@@ -231,10 +242,10 @@
     }
 
     @media (max-width: 760px) {
-      .hero-text { padding: 1.25rem 1.5rem 1.5rem; }
-      .hero { padding-top: 1.75rem; }
-      .hero h1 { font-size: 2.1rem; }
-      .hero .tagline { font-size: 1.05rem; }
+      /* No room beside the art: enlarge it (cropping the faded side) and put the title below */
+      .hero { padding-top: 1rem; overflow: hidden; }
+      .hero-art { width: 150%; }
+      .hero-text { position: static; width: auto; padding: 0.75rem 1.5rem 1.5rem; }
       .paradigms { grid-template-columns: 1fr; }
       .bridge { transform: rotate(90deg); }
       .cards { grid-template-columns: 1fr; }
@@ -255,12 +266,12 @@
 
 <header class="hero">
   <div class="hero-art">
-    <img src="images/dynamical-landscape.svg" width="1520" height="860" alt="">
-    <img src="images/cell-types-on-landscape.png" width="1520" height="860" alt="Illustration of two striatal cell types recorded by a Neuropixels probe. Each cell's spike train leads into a trajectory, one orange and one blue, that flows across a curved surface into its own basin">
-    <img src="images/trajectories.svg" width="1520" height="860" alt="">
+    <img src="images/dynamical-landscape.svg" width="1876" height="860" alt="">
+    <img src="images/cell-types-on-landscape.png" width="1876" height="860" alt="Illustration of two striatal cell types recorded by a Neuropixels probe. Each cell's spike train leads into a trajectory, one orange and one blue, that flows across a curved surface into its own basin">
+    <img src="images/trajectories.svg" width="1876" height="860" alt="">
   </div>
   <div class="hero-text">
-    <h1>What makes a mechanism?</h1>
+    <h1>What makes a&nbsp;mechanism?</h1>
     <div class="tagline">Exploring connections between neural circuits and population dynamics across model organisms</div>
     <div class="meta"><strong>COSYNE 2027 Workshop</strong><br>Tuesday, March 16, 2027<br>Old Montreal, Montreal, Canada</div>
   </div>
